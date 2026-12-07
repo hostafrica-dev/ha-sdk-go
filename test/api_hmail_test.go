@@ -58,18 +58,6 @@ func Test_hasdk_HmailAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HmailAPIService DeleteHmailAccount", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HmailAPI.DeleteHmailAccount(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HmailAPIService DeleteHmailAlias", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

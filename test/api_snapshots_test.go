@@ -34,11 +34,47 @@ func Test_hasdk_SnapshotsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SnapshotsAPIService CreateSnapshotJob", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.SnapshotsAPI.CreateSnapshotJob(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SnapshotsAPIService DeleteSnapshot", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.SnapshotsAPI.DeleteSnapshot(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SnapshotsAPIService DeleteSnapshotJob", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.SnapshotsAPI.DeleteSnapshotJob(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SnapshotsAPIService ListSnapshotJobs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.SnapshotsAPI.ListSnapshotJobs(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -75,6 +111,18 @@ func Test_hasdk_SnapshotsAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.SnapshotsAPI.UpdateSnapshot(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SnapshotsAPIService UpdateSnapshotJob", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.SnapshotsAPI.UpdateSnapshotJob(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

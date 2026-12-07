@@ -22,59 +22,11 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test HostingAPIService HostingChangePassword", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingChangePassword(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingCronCreate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingCronCreate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingCronDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingCronDelete(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingCronList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingCronList(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingCronSaveEmail", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingCronSaveEmail(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -106,18 +58,6 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingDatabasesDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingDatabasesDelete(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingDatabasesGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -142,47 +82,11 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingDbUserChangePassword", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingDbUserChangePassword(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingDbUserChangePrivs", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingDbUserChangePrivs(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingDbUserCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingDbUserCreate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingDbUserDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingDbUserDelete(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -238,18 +142,6 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingEmailLogs", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingEmailLogs(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingFilemanagerDownload", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -286,18 +178,6 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingFilemanagerRemove", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingFilemanagerRemove(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingFilemanagerStat", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -327,18 +207,6 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingPopCreate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingPopDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingPopDelete(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -406,18 +274,6 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingSessionSwitchActiveDomain", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingSessionSwitchActiveDomain(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingSessionUserConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -466,47 +322,11 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingSiteBackupRestore", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingSiteBackupRestore(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingSiteBackupView", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingSiteBackupView(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingSubdomainCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingSubdomainCreate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingSubdomainDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingSubdomainDelete(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -526,47 +346,11 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HostingAPIService HostingWordpressInstall", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingWordpressInstall(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingWordpressInstallQuick", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingWordpressInstallQuick(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HostingAPIService HostingWordpressLocations", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingWordpressLocations(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingWordpressLocationsLocationId", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingWordpressLocationsLocationId(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -615,42 +399,6 @@ func Test_hasdk_HostingAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.HostingAPI.HostingWordpressLocationsLocationIdWordpress(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingWpCfgAutoupdate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingWpCfgAutoupdate(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingWpUserPwdChange", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingWpUserPwdChange(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HostingAPIService HostingWpUserSsoLogin", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.HostingAPI.HostingWpUserSsoLogin(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

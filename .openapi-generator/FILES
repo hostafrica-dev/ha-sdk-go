@@ -967,4 +967,17 @@ model_vps_service_info.go
 model_vps_simple_action_response_data.go
 model_vps_vm_info.go
 response.go
+test/api_backups_test.go
+test/api_billing_test.go
+test/api_console_access_test.go
+test/api_dns_test.go
+test/api_domains_test.go
+test/api_firewall_test.go
+test/api_hmail_test.go
+test/api_hosting_test.go
+test/api_monitoring_test.go
+test/api_power_management_test.go
+test/api_service_management_test.go
+test/api_snapshots_test.go
+test/api_vps_management_test.go
 utils.go
