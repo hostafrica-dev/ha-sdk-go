@@ -80,7 +80,7 @@ type DNSAPI interface {
 	/*
 	DeleteDnsZone Method for DeleteDnsZone
 
-	Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present. DirectAdmin rows with null zone_id are not supported by upstream deletezone.
+	Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiDeleteDnsZoneRequest
@@ -999,7 +999,7 @@ func (r ApiDeleteDnsZoneRequest) Execute() (*DeleteDnsZoneResponseContent, *http
 /*
 DeleteDnsZone Method for DeleteDnsZone
 
-Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present. DirectAdmin rows with null zone_id are not supported by upstream deletezone.
+Deletes a live DNS Manager zone (all records). zone_id from list-dns-zones is required. Optional domain_id/service_id are forwarded when present.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiDeleteDnsZoneRequest

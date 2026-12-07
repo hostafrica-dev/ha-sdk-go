@@ -23,7 +23,7 @@ var _ MappedNullable = &AddDomainRedirectRequestContent{}
 type AddDomainRedirectRequestContent struct {
 	// Domain service id - must be sent as a string
 	DomainId string `json:"domain_id"`
-	// Redirect target URL (absolute http(s) URL)
+	// Redirect target URL (absolute http(s) URL). Special same-site forms: https://www.<domain>/ (bare→www) and https://<domain>/ (www→bare).
 	Url string `json:"url"`
 	// Redirect type: 301, 302, permanent, or temporary
 	Type string `json:"type"`

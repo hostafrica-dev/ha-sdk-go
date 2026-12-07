@@ -21,11 +21,21 @@ var _ MappedNullable = &DomainRedirectDnsStatus{}
 type DomainRedirectDnsStatus struct {
 	// True when the domain has no DNS zone yet
 	ZoneMissing *bool `json:"zone_missing,omitempty"`
-	// True when @ and www A records point at the redirector
+	// Passed through when upstream sends it. On get-redirect-details it is the complement of zone_missing. Omitted from add-redirect, which returns preflight fields only.
+	ZoneExists *bool `json:"zone_exists,omitempty"`
+	// True when the names this redirect serves already point at the redirector. A fixed URL checks @ and www. A bare-to-www redirect (apex_to_www) checks @ only. A www-to-bare redirect checks www only.
 	HasARecord *bool `json:"has_a_record,omitempty"`
 	// True when conflicting @/www A records require override=true on add-redirect
 	OverrideRequired *bool `json:"override_required,omitempty"`
-	// Conflicting A records that would be replaced when override=true
+	// Advisory: true when the domain is delegated to HostAfrica nameservers
+	UsesOurNameservers *bool `json:"uses_our_nameservers,omitempty"`
+	// True when authoritative DNS for the redirect names is ready for HTTPS. Omitted when no redirect is configured or upstream did not run preflight.
+	HttpsReady *bool `json:"https_ready,omitempty"`
+	// Preflight failure code when https_ready is false (e.g. dns_ns_unreachable). Omitted when ready or not applicable.
+	PreflightCode *string `json:"preflight_code,omitempty"`
+	// Hostname that failed preflight. Omitted when none failed.
+	PreflightName *string `json:"preflight_name,omitempty"`
+	// Conflicting A records that would be replaced when override=true. Omitted when there are none.
 	ConflictingRecords []DomainRedirectConflictingRecord `json:"conflicting_records,omitempty"`
 }
 
@@ -76,6 +86,38 @@ func (o *DomainRedirectDnsStatus) HasZoneMissing() bool {
 // SetZoneMissing gets a reference to the given bool and assigns it to the ZoneMissing field.
 func (o *DomainRedirectDnsStatus) SetZoneMissing(v bool) {
 	o.ZoneMissing = &v
+}
+
+// GetZoneExists returns the ZoneExists field value if set, zero value otherwise.
+func (o *DomainRedirectDnsStatus) GetZoneExists() bool {
+	if o == nil || IsNil(o.ZoneExists) {
+		var ret bool
+		return ret
+	}
+	return *o.ZoneExists
+}
+
+// GetZoneExistsOk returns a tuple with the ZoneExists field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectDnsStatus) GetZoneExistsOk() (*bool, bool) {
+	if o == nil || IsNil(o.ZoneExists) {
+		return nil, false
+	}
+	return o.ZoneExists, true
+}
+
+// HasZoneExists returns a boolean if a field has been set.
+func (o *DomainRedirectDnsStatus) HasZoneExists() bool {
+	if o != nil && !IsNil(o.ZoneExists) {
+		return true
+	}
+
+	return false
+}
+
+// SetZoneExists gets a reference to the given bool and assigns it to the ZoneExists field.
+func (o *DomainRedirectDnsStatus) SetZoneExists(v bool) {
+	o.ZoneExists = &v
 }
 
 // GetHasARecord returns the HasARecord field value if set, zero value otherwise.
@@ -142,6 +184,134 @@ func (o *DomainRedirectDnsStatus) SetOverrideRequired(v bool) {
 	o.OverrideRequired = &v
 }
 
+// GetUsesOurNameservers returns the UsesOurNameservers field value if set, zero value otherwise.
+func (o *DomainRedirectDnsStatus) GetUsesOurNameservers() bool {
+	if o == nil || IsNil(o.UsesOurNameservers) {
+		var ret bool
+		return ret
+	}
+	return *o.UsesOurNameservers
+}
+
+// GetUsesOurNameserversOk returns a tuple with the UsesOurNameservers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectDnsStatus) GetUsesOurNameserversOk() (*bool, bool) {
+	if o == nil || IsNil(o.UsesOurNameservers) {
+		return nil, false
+	}
+	return o.UsesOurNameservers, true
+}
+
+// HasUsesOurNameservers returns a boolean if a field has been set.
+func (o *DomainRedirectDnsStatus) HasUsesOurNameservers() bool {
+	if o != nil && !IsNil(o.UsesOurNameservers) {
+		return true
+	}
+
+	return false
+}
+
+// SetUsesOurNameservers gets a reference to the given bool and assigns it to the UsesOurNameservers field.
+func (o *DomainRedirectDnsStatus) SetUsesOurNameservers(v bool) {
+	o.UsesOurNameservers = &v
+}
+
+// GetHttpsReady returns the HttpsReady field value if set, zero value otherwise.
+func (o *DomainRedirectDnsStatus) GetHttpsReady() bool {
+	if o == nil || IsNil(o.HttpsReady) {
+		var ret bool
+		return ret
+	}
+	return *o.HttpsReady
+}
+
+// GetHttpsReadyOk returns a tuple with the HttpsReady field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectDnsStatus) GetHttpsReadyOk() (*bool, bool) {
+	if o == nil || IsNil(o.HttpsReady) {
+		return nil, false
+	}
+	return o.HttpsReady, true
+}
+
+// HasHttpsReady returns a boolean if a field has been set.
+func (o *DomainRedirectDnsStatus) HasHttpsReady() bool {
+	if o != nil && !IsNil(o.HttpsReady) {
+		return true
+	}
+
+	return false
+}
+
+// SetHttpsReady gets a reference to the given bool and assigns it to the HttpsReady field.
+func (o *DomainRedirectDnsStatus) SetHttpsReady(v bool) {
+	o.HttpsReady = &v
+}
+
+// GetPreflightCode returns the PreflightCode field value if set, zero value otherwise.
+func (o *DomainRedirectDnsStatus) GetPreflightCode() string {
+	if o == nil || IsNil(o.PreflightCode) {
+		var ret string
+		return ret
+	}
+	return *o.PreflightCode
+}
+
+// GetPreflightCodeOk returns a tuple with the PreflightCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectDnsStatus) GetPreflightCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.PreflightCode) {
+		return nil, false
+	}
+	return o.PreflightCode, true
+}
+
+// HasPreflightCode returns a boolean if a field has been set.
+func (o *DomainRedirectDnsStatus) HasPreflightCode() bool {
+	if o != nil && !IsNil(o.PreflightCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreflightCode gets a reference to the given string and assigns it to the PreflightCode field.
+func (o *DomainRedirectDnsStatus) SetPreflightCode(v string) {
+	o.PreflightCode = &v
+}
+
+// GetPreflightName returns the PreflightName field value if set, zero value otherwise.
+func (o *DomainRedirectDnsStatus) GetPreflightName() string {
+	if o == nil || IsNil(o.PreflightName) {
+		var ret string
+		return ret
+	}
+	return *o.PreflightName
+}
+
+// GetPreflightNameOk returns a tuple with the PreflightName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectDnsStatus) GetPreflightNameOk() (*string, bool) {
+	if o == nil || IsNil(o.PreflightName) {
+		return nil, false
+	}
+	return o.PreflightName, true
+}
+
+// HasPreflightName returns a boolean if a field has been set.
+func (o *DomainRedirectDnsStatus) HasPreflightName() bool {
+	if o != nil && !IsNil(o.PreflightName) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreflightName gets a reference to the given string and assigns it to the PreflightName field.
+func (o *DomainRedirectDnsStatus) SetPreflightName(v string) {
+	o.PreflightName = &v
+}
+
 // GetConflictingRecords returns the ConflictingRecords field value if set, zero value otherwise.
 func (o *DomainRedirectDnsStatus) GetConflictingRecords() []DomainRedirectConflictingRecord {
 	if o == nil || IsNil(o.ConflictingRecords) {
@@ -187,11 +357,26 @@ func (o DomainRedirectDnsStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ZoneMissing) {
 		toSerialize["zone_missing"] = o.ZoneMissing
 	}
+	if !IsNil(o.ZoneExists) {
+		toSerialize["zone_exists"] = o.ZoneExists
+	}
 	if !IsNil(o.HasARecord) {
 		toSerialize["has_a_record"] = o.HasARecord
 	}
 	if !IsNil(o.OverrideRequired) {
 		toSerialize["override_required"] = o.OverrideRequired
+	}
+	if !IsNil(o.UsesOurNameservers) {
+		toSerialize["uses_our_nameservers"] = o.UsesOurNameservers
+	}
+	if !IsNil(o.HttpsReady) {
+		toSerialize["https_ready"] = o.HttpsReady
+	}
+	if !IsNil(o.PreflightCode) {
+		toSerialize["preflight_code"] = o.PreflightCode
+	}
+	if !IsNil(o.PreflightName) {
+		toSerialize["preflight_name"] = o.PreflightName
 	}
 	if !IsNil(o.ConflictingRecords) {
 		toSerialize["conflicting_records"] = o.ConflictingRecords

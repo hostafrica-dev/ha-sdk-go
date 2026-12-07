@@ -28,6 +28,11 @@ type AddDomainRedirectData struct {
 	Url *string `json:"url,omitempty"`
 	// Redirect type when returned by upstream (e.g. 301, 302)
 	Type *string `json:"type,omitempty"`
+	// Redirect mode from upstream: fixed or apex_to_www
+	Mode *string `json:"mode,omitempty"`
+	// When true, the redirector preserves the request path when forwarding
+	PreservePath *bool `json:"preserve_path,omitempty"`
+	Dns *DomainRedirectDnsStatus `json:"dns,omitempty"`
 }
 
 type _AddDomainRedirectData AddDomainRedirectData
@@ -170,6 +175,102 @@ func (o *AddDomainRedirectData) SetType(v string) {
 	o.Type = &v
 }
 
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *AddDomainRedirectData) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AddDomainRedirectData) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *AddDomainRedirectData) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *AddDomainRedirectData) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetPreservePath returns the PreservePath field value if set, zero value otherwise.
+func (o *AddDomainRedirectData) GetPreservePath() bool {
+	if o == nil || IsNil(o.PreservePath) {
+		var ret bool
+		return ret
+	}
+	return *o.PreservePath
+}
+
+// GetPreservePathOk returns a tuple with the PreservePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AddDomainRedirectData) GetPreservePathOk() (*bool, bool) {
+	if o == nil || IsNil(o.PreservePath) {
+		return nil, false
+	}
+	return o.PreservePath, true
+}
+
+// HasPreservePath returns a boolean if a field has been set.
+func (o *AddDomainRedirectData) HasPreservePath() bool {
+	if o != nil && !IsNil(o.PreservePath) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreservePath gets a reference to the given bool and assigns it to the PreservePath field.
+func (o *AddDomainRedirectData) SetPreservePath(v bool) {
+	o.PreservePath = &v
+}
+
+// GetDns returns the Dns field value if set, zero value otherwise.
+func (o *AddDomainRedirectData) GetDns() DomainRedirectDnsStatus {
+	if o == nil || IsNil(o.Dns) {
+		var ret DomainRedirectDnsStatus
+		return ret
+	}
+	return *o.Dns
+}
+
+// GetDnsOk returns a tuple with the Dns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AddDomainRedirectData) GetDnsOk() (*DomainRedirectDnsStatus, bool) {
+	if o == nil || IsNil(o.Dns) {
+		return nil, false
+	}
+	return o.Dns, true
+}
+
+// HasDns returns a boolean if a field has been set.
+func (o *AddDomainRedirectData) HasDns() bool {
+	if o != nil && !IsNil(o.Dns) {
+		return true
+	}
+
+	return false
+}
+
+// SetDns gets a reference to the given DomainRedirectDnsStatus and assigns it to the Dns field.
+func (o *AddDomainRedirectData) SetDns(v DomainRedirectDnsStatus) {
+	o.Dns = &v
+}
+
 func (o AddDomainRedirectData) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -189,6 +290,15 @@ func (o AddDomainRedirectData) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if !IsNil(o.PreservePath) {
+		toSerialize["preserve_path"] = o.PreservePath
+	}
+	if !IsNil(o.Dns) {
+		toSerialize["dns"] = o.Dns
 	}
 	return toSerialize, nil
 }

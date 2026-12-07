@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DomainId** | **string** | Domain service id - must be sent as a string | 
-**Url** | **string** | Redirect target URL (absolute http(s) URL) | 
+**Url** | **string** | Redirect target URL (absolute http(s) URL). Special same-site forms: https://www.&lt;domain&gt;/ (bare→www) and https://&lt;domain&gt;/ (www→bare). | 
 **Type** | **string** | Redirect type: 301, 302, permanent, or temporary | 
 **Address** | Pointer to **string** | Optional redirector address override (passed through when present) | [optional] 
 **Override** | Pointer to **bool** | When true, force-replace conflicting @/www A records that do not point at the redirector | [optional] 

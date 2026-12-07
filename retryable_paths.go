@@ -6,6 +6,29 @@ package hasdk
 
 // RetryablePaths is the set of API paths that are safe to retry on failure.
 var RetryablePaths = map[string]struct{}{
+	"/hosting/list-crons": {},
+	"/hosting/get-database": {},
+	"/hosting/list-databases": {},
+	"/hosting/get-db-user": {},
+	"/hosting/list-db-users": {},
+	"/hosting/list-db-user-databases": {},
+	"/hosting/list-db-users-for-database": {},
+	"/hosting/download-file": {},
+	"/hosting/list-files": {},
+	"/hosting/get-file-stat": {},
+	"/hosting/list-emails": {},
+	"/hosting/get-email-quota": {},
+	"/hosting/get-session": {},
+	"/hosting/get-session-state": {},
+	"/hosting/get-session-user-config": {},
+	"/hosting/get-session-user-usage": {},
+	"/hosting/list-site-backups": {},
+	"/hosting/list-subdomains": {},
+	"/hosting/list-wordpress-locations": {},
+	"/hosting/get-wordpress-config": {},
+	"/hosting/get-wordpress-options": {},
+	"/hosting/list-wordpress-users": {},
+	"/hosting/get-wordpress": {},
 	"/vps/list-vps-services": {},
 	"/vps/get-details": {},
 	"/vps/get-encrypted-password": {},
@@ -38,6 +61,13 @@ var RetryablePaths = map[string]struct{}{
 	"/domain/list-redirects": {},
 	"/domain/get-redirect-details": {},
 	"/domain/list-dnssec-records": {},
+	"/hmail/list-hmail-services": {},
+	"/hmail/list-hmail-accounts": {},
+	"/hmail/get-hmail-quota": {},
+	"/hmail/get-hmail-service-info": {},
+	"/hmail/list-hmail-aliases": {},
+	"/hmail/list-hmail-forwarders": {},
+	"/hmail/get-hmail-connection-info": {},
 }
 
 // IsRetryable reports whether path is safe to retry.

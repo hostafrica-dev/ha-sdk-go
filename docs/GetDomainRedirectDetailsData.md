@@ -7,9 +7,12 @@ Name | Type | Description | Notes
 **Message** | **string** |  | 
 **DomainId** | Pointer to **string** | Domain service id | [optional] 
 **Domain** | Pointer to **string** | Domain name | [optional] 
+**Configured** | Pointer to **bool** | True when a redirect is configured for this domain | [optional] 
 **Url** | Pointer to **string** | Redirect target URL when configured | [optional] 
 **Type** | Pointer to **string** | Redirect type when configured | [optional] 
 **Address** | Pointer to **string** | Optional redirector address override | [optional] 
+**Mode** | Pointer to **string** | Redirect mode from upstream: fixed or apex_to_www | [optional] 
+**PreservePath** | Pointer to **bool** | When true, the redirector preserves the request path when forwarding | [optional] 
 **Dns** | Pointer to [**DomainRedirectDnsStatus**](DomainRedirectDnsStatus.md) |  | [optional] 
 
 ## Methods
@@ -101,6 +104,31 @@ SetDomain sets Domain field to given value.
 
 HasDomain returns a boolean if a field has been set.
 
+### GetConfigured
+
+`func (o *GetDomainRedirectDetailsData) GetConfigured() bool`
+
+GetConfigured returns the Configured field if non-nil, zero value otherwise.
+
+### GetConfiguredOk
+
+`func (o *GetDomainRedirectDetailsData) GetConfiguredOk() (*bool, bool)`
+
+GetConfiguredOk returns a tuple with the Configured field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConfigured
+
+`func (o *GetDomainRedirectDetailsData) SetConfigured(v bool)`
+
+SetConfigured sets Configured field to given value.
+
+### HasConfigured
+
+`func (o *GetDomainRedirectDetailsData) HasConfigured() bool`
+
+HasConfigured returns a boolean if a field has been set.
+
 ### GetUrl
 
 `func (o *GetDomainRedirectDetailsData) GetUrl() string`
@@ -175,6 +203,56 @@ SetAddress sets Address field to given value.
 `func (o *GetDomainRedirectDetailsData) HasAddress() bool`
 
 HasAddress returns a boolean if a field has been set.
+
+### GetMode
+
+`func (o *GetDomainRedirectDetailsData) GetMode() string`
+
+GetMode returns the Mode field if non-nil, zero value otherwise.
+
+### GetModeOk
+
+`func (o *GetDomainRedirectDetailsData) GetModeOk() (*string, bool)`
+
+GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMode
+
+`func (o *GetDomainRedirectDetailsData) SetMode(v string)`
+
+SetMode sets Mode field to given value.
+
+### HasMode
+
+`func (o *GetDomainRedirectDetailsData) HasMode() bool`
+
+HasMode returns a boolean if a field has been set.
+
+### GetPreservePath
+
+`func (o *GetDomainRedirectDetailsData) GetPreservePath() bool`
+
+GetPreservePath returns the PreservePath field if non-nil, zero value otherwise.
+
+### GetPreservePathOk
+
+`func (o *GetDomainRedirectDetailsData) GetPreservePathOk() (*bool, bool)`
+
+GetPreservePathOk returns a tuple with the PreservePath field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreservePath
+
+`func (o *GetDomainRedirectDetailsData) SetPreservePath(v bool)`
+
+SetPreservePath sets PreservePath field to given value.
+
+### HasPreservePath
+
+`func (o *GetDomainRedirectDetailsData) HasPreservePath() bool`
+
+HasPreservePath returns a boolean if a field has been set.
 
 ### GetDns
 

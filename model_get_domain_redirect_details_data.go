@@ -26,12 +26,18 @@ type GetDomainRedirectDetailsData struct {
 	DomainId *string `json:"domain_id,omitempty"`
 	// Domain name
 	Domain *string `json:"domain,omitempty"`
+	// True when a redirect is configured for this domain
+	Configured *bool `json:"configured,omitempty"`
 	// Redirect target URL when configured
 	Url *string `json:"url,omitempty"`
 	// Redirect type when configured
 	Type *string `json:"type,omitempty"`
 	// Optional redirector address override
 	Address *string `json:"address,omitempty"`
+	// Redirect mode from upstream: fixed or apex_to_www
+	Mode *string `json:"mode,omitempty"`
+	// When true, the redirector preserves the request path when forwarding
+	PreservePath *bool `json:"preserve_path,omitempty"`
 	Dns *DomainRedirectDnsStatus `json:"dns,omitempty"`
 }
 
@@ -143,6 +149,38 @@ func (o *GetDomainRedirectDetailsData) SetDomain(v string) {
 	o.Domain = &v
 }
 
+// GetConfigured returns the Configured field value if set, zero value otherwise.
+func (o *GetDomainRedirectDetailsData) GetConfigured() bool {
+	if o == nil || IsNil(o.Configured) {
+		var ret bool
+		return ret
+	}
+	return *o.Configured
+}
+
+// GetConfiguredOk returns a tuple with the Configured field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetDomainRedirectDetailsData) GetConfiguredOk() (*bool, bool) {
+	if o == nil || IsNil(o.Configured) {
+		return nil, false
+	}
+	return o.Configured, true
+}
+
+// HasConfigured returns a boolean if a field has been set.
+func (o *GetDomainRedirectDetailsData) HasConfigured() bool {
+	if o != nil && !IsNil(o.Configured) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfigured gets a reference to the given bool and assigns it to the Configured field.
+func (o *GetDomainRedirectDetailsData) SetConfigured(v bool) {
+	o.Configured = &v
+}
+
 // GetUrl returns the Url field value if set, zero value otherwise.
 func (o *GetDomainRedirectDetailsData) GetUrl() string {
 	if o == nil || IsNil(o.Url) {
@@ -239,6 +277,70 @@ func (o *GetDomainRedirectDetailsData) SetAddress(v string) {
 	o.Address = &v
 }
 
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *GetDomainRedirectDetailsData) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetDomainRedirectDetailsData) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *GetDomainRedirectDetailsData) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *GetDomainRedirectDetailsData) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetPreservePath returns the PreservePath field value if set, zero value otherwise.
+func (o *GetDomainRedirectDetailsData) GetPreservePath() bool {
+	if o == nil || IsNil(o.PreservePath) {
+		var ret bool
+		return ret
+	}
+	return *o.PreservePath
+}
+
+// GetPreservePathOk returns a tuple with the PreservePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetDomainRedirectDetailsData) GetPreservePathOk() (*bool, bool) {
+	if o == nil || IsNil(o.PreservePath) {
+		return nil, false
+	}
+	return o.PreservePath, true
+}
+
+// HasPreservePath returns a boolean if a field has been set.
+func (o *GetDomainRedirectDetailsData) HasPreservePath() bool {
+	if o != nil && !IsNil(o.PreservePath) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreservePath gets a reference to the given bool and assigns it to the PreservePath field.
+func (o *GetDomainRedirectDetailsData) SetPreservePath(v bool) {
+	o.PreservePath = &v
+}
+
 // GetDns returns the Dns field value if set, zero value otherwise.
 func (o *GetDomainRedirectDetailsData) GetDns() DomainRedirectDnsStatus {
 	if o == nil || IsNil(o.Dns) {
@@ -288,6 +390,9 @@ func (o GetDomainRedirectDetailsData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Domain) {
 		toSerialize["domain"] = o.Domain
 	}
+	if !IsNil(o.Configured) {
+		toSerialize["configured"] = o.Configured
+	}
 	if !IsNil(o.Url) {
 		toSerialize["url"] = o.Url
 	}
@@ -296,6 +401,12 @@ func (o GetDomainRedirectDetailsData) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Address) {
 		toSerialize["address"] = o.Address
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if !IsNil(o.PreservePath) {
+		toSerialize["preserve_path"] = o.PreservePath
 	}
 	if !IsNil(o.Dns) {
 		toSerialize["dns"] = o.Dns

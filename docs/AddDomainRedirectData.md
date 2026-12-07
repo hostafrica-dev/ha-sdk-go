@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 **Domain** | Pointer to **string** | Domain name when returned by upstream | [optional] 
 **Url** | Pointer to **string** | Redirect target URL when returned by upstream | [optional] 
 **Type** | Pointer to **string** | Redirect type when returned by upstream (e.g. 301, 302) | [optional] 
+**Mode** | Pointer to **string** | Redirect mode from upstream: fixed or apex_to_www | [optional] 
+**PreservePath** | Pointer to **bool** | When true, the redirector preserves the request path when forwarding | [optional] 
+**Dns** | Pointer to [**DomainRedirectDnsStatus**](DomainRedirectDnsStatus.md) |  | [optional] 
 
 ## Methods
 
@@ -122,6 +125,81 @@ SetType sets Type field to given value.
 `func (o *AddDomainRedirectData) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetMode
+
+`func (o *AddDomainRedirectData) GetMode() string`
+
+GetMode returns the Mode field if non-nil, zero value otherwise.
+
+### GetModeOk
+
+`func (o *AddDomainRedirectData) GetModeOk() (*string, bool)`
+
+GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMode
+
+`func (o *AddDomainRedirectData) SetMode(v string)`
+
+SetMode sets Mode field to given value.
+
+### HasMode
+
+`func (o *AddDomainRedirectData) HasMode() bool`
+
+HasMode returns a boolean if a field has been set.
+
+### GetPreservePath
+
+`func (o *AddDomainRedirectData) GetPreservePath() bool`
+
+GetPreservePath returns the PreservePath field if non-nil, zero value otherwise.
+
+### GetPreservePathOk
+
+`func (o *AddDomainRedirectData) GetPreservePathOk() (*bool, bool)`
+
+GetPreservePathOk returns a tuple with the PreservePath field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreservePath
+
+`func (o *AddDomainRedirectData) SetPreservePath(v bool)`
+
+SetPreservePath sets PreservePath field to given value.
+
+### HasPreservePath
+
+`func (o *AddDomainRedirectData) HasPreservePath() bool`
+
+HasPreservePath returns a boolean if a field has been set.
+
+### GetDns
+
+`func (o *AddDomainRedirectData) GetDns() DomainRedirectDnsStatus`
+
+GetDns returns the Dns field if non-nil, zero value otherwise.
+
+### GetDnsOk
+
+`func (o *AddDomainRedirectData) GetDnsOk() (*DomainRedirectDnsStatus, bool)`
+
+GetDnsOk returns a tuple with the Dns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDns
+
+`func (o *AddDomainRedirectData) SetDns(v DomainRedirectDnsStatus)`
+
+SetDns sets Dns field to given value.
+
+### HasDns
+
+`func (o *AddDomainRedirectData) HasDns() bool`
+
+HasDns returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

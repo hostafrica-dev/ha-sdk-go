@@ -61,6 +61,10 @@ type APIClient struct {
 
 	FirewallAPI FirewallAPI
 
+	HmailAPI HmailAPI
+
+	HostingAPI HostingAPI
+
 	MonitoringAPI MonitoringAPI
 
 	PowerManagementAPI PowerManagementAPI
@@ -94,6 +98,8 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DNSAPI = (*DNSAPIService)(&c.common)
 	c.DomainsAPI = (*DomainsAPIService)(&c.common)
 	c.FirewallAPI = (*FirewallAPIService)(&c.common)
+	c.HmailAPI = (*HmailAPIService)(&c.common)
+	c.HostingAPI = (*HostingAPIService)(&c.common)
 	c.MonitoringAPI = (*MonitoringAPIService)(&c.common)
 	c.PowerManagementAPI = (*PowerManagementAPIService)(&c.common)
 	c.ServiceManagementAPI = (*ServiceManagementAPIService)(&c.common)

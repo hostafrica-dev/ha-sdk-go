@@ -38,7 +38,7 @@ type DomainsAPI interface {
 	/*
 	AddDomainRedirect Method for AddDomainRedirect
 
-	Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details.
+	Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details. Redirect mode and preserve_path are derived from url: https://www.<domain>/ is bare-to-www (apex_to_www, preserve path); https://<domain>/ is www-to-bare (fixed, preserve path); any other http(s) URL is a fixed redirect that drops the path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiAddDomainRedirectRequest
@@ -136,7 +136,7 @@ type DomainsAPI interface {
 	/*
 	GetDomainRedirectDetails Method for GetDomainRedirectDetails
 
-	Retrieves redirect configuration and DNS readiness flags for an owned domain.
+	Retrieves redirect configuration and DNS readiness flags for an owned domain. Response includes optional mode/preserve_path on the redirect and DNS flags (uses_our_nameservers, zone_exists, https_ready, preflight_code, preflight_name) when upstream provides them.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiGetDomainRedirectDetailsRequest
@@ -534,7 +534,7 @@ func (r ApiAddDomainRedirectRequest) Execute() (*AddDomainRedirectResponseConten
 /*
 AddDomainRedirect Method for AddDomainRedirect
 
-Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details.
+Creates or updates HTTP redirect configuration for an owned domain. Upstream may create a DNS zone and point @/www A records at the redirector. If conflicting A records exist, retry with override=true after confirming via get-redirect-details. Redirect mode and preserve_path are derived from url: https://www.<domain>/ is bare-to-www (apex_to_www, preserve path); https://<domain>/ is www-to-bare (fixed, preserve path); any other http(s) URL is a fixed redirect that drops the path.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiAddDomainRedirectRequest
@@ -1910,7 +1910,7 @@ func (r ApiGetDomainRedirectDetailsRequest) Execute() (*GetDomainRedirectDetails
 /*
 GetDomainRedirectDetails Method for GetDomainRedirectDetails
 
-Retrieves redirect configuration and DNS readiness flags for an owned domain.
+Retrieves redirect configuration and DNS readiness flags for an owned domain. Response includes optional mode/preserve_path on the redirect and DNS flags (uses_our_nameservers, zone_exists, https_ready, preflight_code, preflight_name) when upstream provides them.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetDomainRedirectDetailsRequest

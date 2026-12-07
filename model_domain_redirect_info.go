@@ -29,6 +29,10 @@ type DomainRedirectInfo struct {
 	Type *string `json:"type,omitempty"`
 	// Optional redirector address override
 	Address *string `json:"address,omitempty"`
+	// Redirect mode from upstream: fixed or apex_to_www. Derived from the target URL on create/update.
+	Mode *string `json:"mode,omitempty"`
+	// When true, the redirector preserves the request path when forwarding
+	PreservePath *bool `json:"preserve_path,omitempty"`
 }
 
 // NewDomainRedirectInfo instantiates a new DomainRedirectInfo object
@@ -208,6 +212,70 @@ func (o *DomainRedirectInfo) SetAddress(v string) {
 	o.Address = &v
 }
 
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *DomainRedirectInfo) GetMode() string {
+	if o == nil || IsNil(o.Mode) {
+		var ret string
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectInfo) GetModeOk() (*string, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *DomainRedirectInfo) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
+func (o *DomainRedirectInfo) SetMode(v string) {
+	o.Mode = &v
+}
+
+// GetPreservePath returns the PreservePath field value if set, zero value otherwise.
+func (o *DomainRedirectInfo) GetPreservePath() bool {
+	if o == nil || IsNil(o.PreservePath) {
+		var ret bool
+		return ret
+	}
+	return *o.PreservePath
+}
+
+// GetPreservePathOk returns a tuple with the PreservePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DomainRedirectInfo) GetPreservePathOk() (*bool, bool) {
+	if o == nil || IsNil(o.PreservePath) {
+		return nil, false
+	}
+	return o.PreservePath, true
+}
+
+// HasPreservePath returns a boolean if a field has been set.
+func (o *DomainRedirectInfo) HasPreservePath() bool {
+	if o != nil && !IsNil(o.PreservePath) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreservePath gets a reference to the given bool and assigns it to the PreservePath field.
+func (o *DomainRedirectInfo) SetPreservePath(v bool) {
+	o.PreservePath = &v
+}
+
 func (o DomainRedirectInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -232,6 +300,12 @@ func (o DomainRedirectInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Address) {
 		toSerialize["address"] = o.Address
+	}
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if !IsNil(o.PreservePath) {
+		toSerialize["preserve_path"] = o.PreservePath
 	}
 	return toSerialize, nil
 }
